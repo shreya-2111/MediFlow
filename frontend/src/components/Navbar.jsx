@@ -8,6 +8,7 @@ const Navbar = () => {
     const navigate = useNavigate()
     const { token, setToken, userData } = useContext(AppContext)
     const [showMenu, setShowMenu] = useState(false)
+    const [showProfileMenu, setShowProfileMenu] = useState(false)
 
     const logout = () => {
         setToken(false)
@@ -59,17 +60,21 @@ const Navbar = () => {
                 <button onClick={() => window.open(import.meta.env.VITE_ADMIN_URL || 'http://localhost:5173', '_blank')} className='hidden md:block border border-gray-300 px-4 py-1.5 rounded-full text-gray-600 hover:bg-gray-50 transition-all text-xs'>Admin Panel</button>
                 {
                     token && userData
-                        ? <div className='flex items-center gap-2 cursor-pointer group relative'>
-                            <img className='w-8 h-8 rounded-full object-cover border' src={userData.image || 'https://ui-avatars.com/api/?name=' + userData.name} alt="" />
-                            <ChevronDown className='w-4 text-gray-500 transition-transform group-hover:rotate-180' />
-                            <div className='absolute top-0 right-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block'>
-                                <div className='min-w-48 bg-white border border-gray-100 shadow-xl rounded-lg flex flex-col p-2 gap-1 text-sm'>
-                                    <p onClick={() => navigate('/my-profile')} className='hover:bg-gray-50 hover:text-black cursor-pointer px-4 py-2.5 rounded transition-all'>My Profile</p>
-                                    <p onClick={() => navigate('/my-appointments')} className='hover:bg-gray-50 hover:text-black cursor-pointer px-4 py-2.5 rounded transition-all'>My Appointments</p>
-                                    <hr className='border-gray-100 my-1' />
-                                    <p onClick={logout} className='hover:bg-red-50 hover:text-red-600 cursor-pointer px-4 py-2.5 rounded transition-all font-medium'>Logout</p>
-                                </div>
+                        ? <div className='relative'>
+                            <div onClick={() => setShowProfileMenu(p => !p)} className='flex items-center gap-2 cursor-pointer'>
+                                <img className='w-8 h-8 rounded-full object-cover border' src={userData.image || 'https://ui-avatars.com/api/?name=' + userData.name} alt="" />
+                                <ChevronDown className={`w-4 text-gray-500 transition-transform ${showProfileMenu ? 'rotate-180' : ''}`} />
                             </div>
+                            {showProfileMenu && (
+                                <div className='absolute top-12 right-0 text-base font-medium text-gray-600 z-20'>
+                                    <div className='min-w-48 bg-white border border-gray-100 shadow-xl rounded-lg flex flex-col p-2 gap-1 text-sm'>
+                                        <p onClick={() => { navigate('/my-profile'); setShowProfileMenu(false) }} className='hover:bg-gray-50 hover:text-black cursor-pointer px-4 py-2.5 rounded transition-all'>My Profile</p>
+                                        <p onClick={() => { navigate('/my-appointments'); setShowProfileMenu(false) }} className='hover:bg-gray-50 hover:text-black cursor-pointer px-4 py-2.5 rounded transition-all'>My Appointments</p>
+                                        <hr className='border-gray-100 my-1' />
+                                        <p onClick={() => { logout(); setShowProfileMenu(false) }} className='hover:bg-red-50 hover:text-red-600 cursor-pointer px-4 py-2.5 rounded transition-all font-medium'>Logout</p>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                         : <NavLink to='/login' className='bg-primary text-white px-8 py-3 rounded-full font-light hidden md:block hover:bg-blue-600 transition-all text-center'>Create account</NavLink>
                 }
@@ -97,6 +102,9 @@ const Navbar = () => {
                             {({ isActive }) => <p className={`px-4 py-2 rounded inline-block ${isActive ? 'bg-primary text-white font-medium' : 'text-gray-700'}`}>CONTACT</p>}
                         </NavLink>
                         {!token && <NavLink onClick={() => setShowMenu(false)} to='/login'><p className='px-4 py-2 rounded inline-block text-primary font-medium'>LOGIN</p></NavLink>}
+                        {token && <p onClick={() => { navigate('/my-profile'); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-gray-700 cursor-pointer'>My Profile</p>}
+                        {token && <p onClick={() => { navigate('/my-appointments'); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-gray-700 cursor-pointer'>My Appointments</p>}
+                        {token && <p onClick={() => { logout(); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-red-500 font-medium cursor-pointer'>Logout</p>}
                     </ul>
                 </div>
             </div>
