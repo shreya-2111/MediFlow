@@ -56,7 +56,7 @@ const Navbar = () => {
                 </NavLink>
             </ul>
             <div className='flex items-center gap-4'>
-                <button onClick={() => window.open('http://localhost:5173', '_blank')} className='hidden md:block border border-gray-300 px-4 py-1.5 rounded-full text-gray-600 hover:bg-gray-50 transition-all text-xs'>Admin Panel</button>
+                <button onClick={() => window.open(import.meta.env.VITE_ADMIN_URL || 'http://localhost:5173', '_blank')} className='hidden md:block border border-gray-300 px-4 py-1.5 rounded-full text-gray-600 hover:bg-gray-50 transition-all text-xs'>Admin Panel</button>
                 {
                     token && userData
                         ? <div className='flex items-center gap-2 cursor-pointer group relative'>
