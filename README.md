@@ -35,14 +35,12 @@ MediFlow is a full-stack healthcare platform that simplifies medical appointment
 
 ## Tech Stack
 
-| Layer | Tech |
-|---|---|
-| Frontend | React 19, Vite, Tailwind CSS, Framer Motion |
-| Admin Panel | React 19, Vite, Tailwind CSS, Recharts |
-| Backend | Node.js, Express 5, MongoDB, Mongoose |
-| Auth | JWT, bcrypt |
-| File Upload | Multer, Cloudinary |
-| Database | MongoDB Atlas |
+- Frontend: React 19, Vite, Tailwind CSS, Framer Motion
+- Admin Panel: React 19, Vite, Tailwind CSS, Recharts
+- Backend: Node.js, Express 5, MongoDB, Mongoose
+- Auth: JWT, bcrypt
+- File Upload: Multer, Cloudinary
+- Database: MongoDB Atlas
 
 ---
 
