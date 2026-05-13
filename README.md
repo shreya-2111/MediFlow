@@ -4,8 +4,8 @@ MediFlow is a full-stack healthcare platform that simplifies medical appointment
 
 ## Live Links
 
-- **Frontend (Patient):** [https://medi-flow-bice.vercel.app/](https://medi-flow-bice.vercel.app/)
-- **Admin Panel:** [https://medi-flow-backende-ifq4.vercel.app/](https://medi-flow-backende-ifq4.vercel.app/)
+- **Frontend (Patient):** [https://medi-flow-bice.vercel.app](https://medi-flow-bice.vercel.app)
+- **Admin Panel:** [https://medi-flow-admin.vercel.app](https://medi-flow-admin.vercel.app)
 - **Backend API:** [https://mediflow-xo0k.onrender.com](https://mediflow-xo0k.onrender.com)
 
 ---
