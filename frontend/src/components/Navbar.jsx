@@ -105,6 +105,7 @@ const Navbar = () => {
                         {token && <p onClick={() => { navigate('/my-profile'); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-gray-700 cursor-pointer'>My Profile</p>}
                         {token && <p onClick={() => { navigate('/my-appointments'); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-gray-700 cursor-pointer'>My Appointments</p>}
                         {token && <p onClick={() => { logout(); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-red-500 font-medium cursor-pointer'>Logout</p>}
+                        <p onClick={() => { window.open(import.meta.env.VITE_ADMIN_URL || 'http://localhost:5173', '_blank'); setShowMenu(false) }} className='px-4 py-2 rounded inline-block text-gray-700 cursor-pointer border border-gray-300 mt-2'>Admin Panel</p>
                     </ul>
                 </div>
             </div>
