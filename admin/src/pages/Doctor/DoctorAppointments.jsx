@@ -28,7 +28,7 @@ const DoctorAppointments = () => {
                             <p>{item.userData?.name}</p>
                         </div>
                         <p>{item.slotDate}, {item.slotTime}</p>
-                        <p>${item.amount}</p>
+                        <p>₹{item.amount}</p>
                         {item.cancelled
                             ? <p className='text-red-400 text-xs font-medium'>Cancelled</p>
                             : item.isCompleted

@@ -53,7 +53,7 @@ const DoctorProfile = () => {
                     {isEdit
                         ? <input className='border rounded px-2 py-1 text-sm w-24' type='number' value={profileData.fees}
                             onChange={e => setProfileData(prev => ({ ...prev, fees: e.target.value }))} />
-                        : <p className='text-gray-500 text-sm'>${profileData.fees}</p>
+                        : <p className='text-gray-500 text-sm'>₹{profileData.fees}</p>
                     }
                 </div>
 

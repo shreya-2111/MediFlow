@@ -37,7 +37,7 @@ const AllAppointments = () => {
                         <div className='flex items-center gap-2'>
                             <img className='w-8 rounded-full bg-gray-200' src={item.docData.image} alt="" /> <p>{item.docData.name}</p>
                         </div>
-                        <p>${item.amount}</p>
+                        <p>₹{item.amount}</p>
                         {
                             item.cancelled
                                 ? <p className='text-red-400 text-xs font-medium'>Cancelled</p>
